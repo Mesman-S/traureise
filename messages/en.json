@@ -1,0 +1,1307 @@
+{
+  "app": {
+    "name": "Traureise",
+    "tagline": "Your wedding website – self-hosted, privacy-friendly, and made in Germany."
+  },
+  "email": {
+    "magicLink": {
+      "subject": "Your sign-in link for Traureise",
+      "greeting": "Hello!",
+      "intro": "Use this link to sign in to Traureise:",
+      "button": "Sign in now",
+      "expiry": "This link is valid for {minutes} minutes and can only be used once.",
+      "ignore": "You didn't request a link? Then you can ignore this email."
+    },
+    "invitation": {
+      "subject": "{inviter} invited you to “{title}” on Traureise",
+      "greeting": "Hello!",
+      "intro": "{inviter} has invited you to collaborate on “{title}” on Traureise.",
+      "roleEditor": "You can edit websites, cards, guests, and the schedule.",
+      "roleAdmin": "You can edit everything, plus manage people, purchase packages, and delete the wedding.",
+      "button": "Accept invitation",
+      "expiry": "This link is valid until {date} and can only be used once. It will also sign you in.",
+      "ignore": "You don't know this person or don't want to join? Then you can ignore this email."
+    },
+    "answer": {
+      "subject": "{household} has responded",
+      "intro": "{household} has responded for “{title}”.",
+      "coming": "Attending: {names}",
+      "notComing": "Not attending: {names}",
+      "message": "Message: {message}",
+      "requests": "Would like to bring: {names}",
+      "button": "Go to guest list",
+      "footer": "You're receiving this email because “Email on every response” is enabled in the RSVP settings."
+    },
+    "summary": {
+      "subject": "New responses for “{title}”",
+      "intro": "Since the last summary, {count, plural, one {# household has} other {# households have}} responded:",
+      "line": "{name}: {coming} attending, {notComing} not attending",
+      "totals": "In total: {coming} attending, {notComing} not attending, {open} pending.",
+      "button": "Go to guest list",
+      "footer": "You're receiving this email because “Daily summary” is enabled in the RSVP settings."
+    },
+    "retention": {
+      "subject": "Your guest list will be deleted on {date}",
+      "body": "The RSVP package for “{title}” is ending soon. On {date}, we will automatically delete the guest list along with all responses, as described in our privacy policy.",
+      "hint": "If you want to keep the responses, download the CSV file from the Guests page beforehand.",
+      "button": "Go to guest list"
+    },
+    "card": {
+      "subject": {
+        "saveTheDate": "Save the Date from {couple}",
+        "invitation": "Wedding invitation from {couple}",
+        "thankYou": "Thank-you card from {couple}",
+        "engagement": "{couple} are engaged"
+      },
+      "imageAlt": {
+        "saveTheDate": "Save the Date from {couple}",
+        "invitation": "Invitation from {couple}",
+        "thankYou": "Thank-you card from {couple}",
+        "engagement": "Engagement announcement from {couple}"
+      },
+      "button": {
+        "saveTheDate": "View card",
+        "invitation": "View invitation and respond",
+        "thankYou": "View card",
+        "engagement": "View card"
+      },
+      "linkHint": "This link belongs to {household}. You can share it within the household."
+    },
+    "reminder": {
+      "subject": "Reminder: RSVP for {couple}'s wedding",
+      "replyBy": "Please respond by {date}.",
+      "button": "Respond now"
+    },
+    "guestFooter": {
+      "sender": "Traureise sent this email on behalf of {couple} because they added you to their guest list. When you respond, your response goes directly to {couple}.",
+      "unsubscribe": "No more emails about this wedding: {url}",
+      "unsubscribeLink": "Stop receiving emails about this wedding"
+    }
+  },
+  "landing": {
+    "title": "Your wedding, your website.",
+    "lead": "With Traureise, you can create a website for your guests in just a few minutes: schedule, directions, questions and answers. No tracking, no password.",
+    "cta": "Sign in now",
+    "dashboard": "Go to dashboard",
+    "accountDeleted": "Your account and all your data have been deleted."
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "loginLead": "Enter your email address. We'll send you a link to sign in without a password. New here? We'll create your account the first time you sign in.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.com",
+    "submit": "Send sign-in link",
+    "sending": "Sending …",
+    "sentTitle": "Check your inbox",
+    "sentBody": "We sent a sign-in link to {email}. It is valid for 15 minutes.",
+    "sentAgain": "Use a different email address",
+    "linkInvalid": "This sign-in link has expired or has already been used. Simply request a new one.",
+    "invitationInvalid": "This invitation has expired, was withdrawn, or has already been accepted. Ask the person who invited you for a new one.",
+    "invitationOtherAccount": "This invitation was sent to a different email address than the one you're signed in with. Sign out and open the link from the invitation again.",
+    "welcomeTitle": "Glad you're here",
+    "welcomeLead": "What should we call you?",
+    "firstNameLabel": "First name",
+    "continue": "Continue",
+    "logout": "Sign out",
+    "account": "Account",
+    "weddings": "Weddings"
+  },
+  "errors": {
+    "required": "Please fill out this field.",
+    "too_long": "This text is too long.",
+    "invalid_email": "Please enter a valid email address.",
+    "invalid_date": "Please enter a valid date.",
+    "invalid_time": "Please enter a valid time (e.g. 14:30).",
+    "invalid_url": "Please enter a valid web address (e.g. https://example.com).",
+    "invalid_option": "Please select an option from the list.",
+    "invalid_image": "This image does not belong to this website.",
+    "invalid_hashtag": "A hashtag may only contain letters, digits, and underscores.",
+    "invalid_timezone": "Unknown time zone.",
+    "end_before_start": "The end must be after the start.",
+    "too_short": "The address needs at least 3 characters.",
+    "invalid": "Only lowercase letters, digits, and single hyphens (e.g. anna-and-ben).",
+    "reserved": "This address is reserved for Traureise.",
+    "taken": "This address is already taken.",
+    "unknown_theme": "This theme does not exist.",
+    "unknown_palette": "This color palette does not belong to the theme.",
+    "unknown_font_pairing": "This font pairing does not exist.",
+    "not_allowed": "This isn't possible here.",
+    "invalid_type": "Please upload an image (JPG, PNG, WebP, GIF, or AVIF).",
+    "too_large": "The image is larger than 10 MB.",
+    "empty": "The file is empty.",
+    "unreadable": "This image could not be read.",
+    "rate_limited": "Too many attempts. Please wait a few minutes.",
+    "not_found": "We couldn't find that.",
+    "unknown": "Something went wrong. Please try again.",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This page doesn't exist or belongs to a different account.",
+    "backHome": "Back to home",
+    "email_mismatch": "Please enter the exact email address of your account.",
+    "not_available": "You can't purchase this package for this website right now.",
+    "too_few_options": "A poll needs at least two options.",
+    "no_people": "A household needs at least one person.",
+    "too_many": "There are too many entries.",
+    "invalid_person": "This person does not belong to this household.",
+    "invalid_input": "We couldn't read this response. Please reload the page.",
+    "inactive": "This link is not active yet.",
+    "closed": "The response deadline has passed.",
+    "no_email": "This household has no email address.",
+    "excluded": "This household is excluded from this card.",
+    "locked": "This website requires a package for that.",
+    "answered": "This household has already responded.",
+    "last_version": "The last version cannot be deleted.",
+    "no_date": "This is available once your wedding has a date.",
+    "not_manual": "Only cards marked manually can be reset.",
+    "already_sent": "This household already has this card.",
+    "invalid_yes_no": "Please write “yes” or “no”.",
+    "household_full": "A household can have at most 30 people.",
+    "last_admin": "A wedding needs at least one admin. Make someone else an admin first.",
+    "already_member": "This person is already collaborating on the wedding.",
+    "invalid_role": "Please select a role.",
+    "not_a_member": "This person is not collaborating on the wedding."
+  },
+  "editor": {
+    "back": "Back to wedding",
+    "backToOverview": "Back to overview",
+    "preview": "Preview",
+    "openPublic": "Open public page",
+    "nav": {
+      "label": "Edit website",
+      "theme": "Theme",
+      "design": "Design",
+      "home": "Home",
+      "sections": "Sections",
+      "visible": "Visible",
+      "hidden": "Hidden",
+      "schedule": "Schedule",
+      "scheduleHint": "Events for all versions",
+      "guests": "Guests",
+      "guestsHint": "Guest list and responses"
+    },
+    "saved": "Saved",
+    "save": "Save",
+    "saving": "Saving …",
+    "cancel": "Cancel",
+    "home": {
+      "title": "Home",
+      "cover": "Cover image",
+      "coverAlt": "Cover image",
+      "upload": "Upload image",
+      "replace": "Replace image",
+      "remove": "Remove image",
+      "uploading": "Uploading …",
+      "welcomeLabel": "Welcome message",
+      "hashtagLabel": "Hashtag",
+      "countdownLabel": "Show countdown to the wedding",
+      "slugLabel": "Web address for this version",
+      "slugHint": "Only lowercase letters, digits, and hyphens.",
+      "slugChangeHint": "With a new address, links and QR codes to this version that you have already shared or printed will stop working – there is no redirect. Your guests' personal links remain valid.",
+      "wedding": "Names, date, and location apply to the whole wedding."
+    },
+    "theme": {
+      "title": "Theme",
+      "current": "Current theme",
+      "choose": "Choose",
+      "selected": "Selected",
+      "previewAlt": "Preview of the {name} theme"
+    },
+    "design": {
+      "title": "Design",
+      "palette": "Color palette",
+      "fonts": "Fonts",
+      "headings": "Headings",
+      "body": "Body text",
+      "themeDefault": "Theme default",
+      "sample": "Anna & Ben"
+    },
+    "section": {
+      "visibility": "Show section",
+      "shown": "Visible",
+      "hidden": "Hidden",
+      "titleLabel": "Section title",
+      "edit": "Edit",
+      "delete": "Delete",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "empty": "No blocks yet.",
+      "deleteConfirm": "Delete block?",
+      "deleted": "Block deleted"
+    },
+    "sections": {
+      "add": "Add section",
+      "addLead": "An empty section or a section from the template with its default blocks.",
+      "empty": "Empty section",
+      "fromTemplate": "From the template",
+      "delete": "Delete section",
+      "deleteConfirm": "Delete section with all its blocks?",
+      "created": "Section added",
+      "cancel": "Cancel",
+      "submit": "Add"
+    },
+    "blocks": {
+      "addBlock": "Add block",
+      "addSuggested": "Add {type}",
+      "types": {
+        "text": "Text",
+        "event": "Event",
+        "person": "Person",
+        "place": "Place",
+        "link": "Link",
+        "faq": "Questions & Answers",
+        "image": "Image"
+      },
+      "allEvents": "All events",
+      "chooseEvent": "Event",
+      "newEvent": "New event",
+      "eventShared": "Events belong to the wedding schedule: changes apply to all website versions, the cards, and the response form.",
+      "eventRowHint": "Applies to all website versions, the cards, and the response form.",
+      "openSchedule": "Edit in schedule",
+      "newBlock": "New block",
+      "editBlock": "Edit block"
+    },
+    "fields": {
+      "image": "Image",
+      "eventType": "Type",
+      "name": "Name",
+      "startDate": "Start (date)",
+      "startTime": "Start (time)",
+      "endDate": "End (date, optional)",
+      "endTime": "End (time, optional)",
+      "venueName": "Venue",
+      "address": "Address",
+      "description": "Description",
+      "website": "Website",
+      "placeType": "Type",
+      "url": "Link",
+      "role": "Role",
+      "caption": "Caption",
+      "question": "Question",
+      "answer": "Answer",
+      "text": "Text",
+      "chooseOption": "Please select",
+      "location": "Location on the map"
+    },
+    "fieldGroups": {
+      "what": "What",
+      "when": "When",
+      "where": "Where",
+      "more": "More"
+    },
+    "location": {
+      "consent": "Find a location on a map? The map and search come from OpenStreetMap; your IP address is sent to the <link>OpenStreetMap Foundation</link>.",
+      "load": "Load map",
+      "always": "Always load",
+      "search": "Search location",
+      "searchPlaceholder": "Name or address, e.g. Gut Sonnenhof Kempten",
+      "searchButton": "Search",
+      "results": "Locations found",
+      "noResults": "Nothing found. Try searching with a name and city.",
+      "failed": "The search didn't work just now. Please try again.",
+      "hint": "Click a place on the map, such as a building: its name and address will be added.",
+      "clear": "Remove pin",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    "publish": {
+      "published": "Published",
+      "draft": "Draft: not public yet",
+      "publish": "Publish",
+      "unpublish": "Take offline",
+      "publishedToast": "The website is online",
+      "unpublishedToast": "The website is offline",
+      "offlineExtra": "This version is offline: additional website versions require a package."
+    },
+    "dateOpen": "Date to be announced"
+  },
+  "sections": {
+    "titles": {
+      "our-story": "Our story",
+      "schedule": "Schedule",
+      "travel": "Getting there",
+      "things-to-do": "Things to do",
+      "registry": "Gift ideas",
+      "wedding-party": "Wedding party",
+      "gallery": "Gallery",
+      "faqs": "Frequently asked questions"
+    },
+    "newTitle": "New section",
+    "eventTypes": {
+      "welcome": "Welcome event",
+      "rehearsal": "Pre-wedding party / rehearsal dinner",
+      "cocktail": "Champagne reception",
+      "wedding": "Wedding",
+      "ceremony": "Ceremony",
+      "reception": "Reception",
+      "after-party": "After-party",
+      "brunch": "Brunch",
+      "other": "Other"
+    },
+    "placeTypes": {
+      "hotel": "Hotel",
+      "parking": "Parking",
+      "arrival": "Getting there",
+      "activity": "Outing",
+      "other": "Other"
+    },
+    "roles": {
+      "bride": "Bride",
+      "groom": "Groom",
+      "partner": "Partner",
+      "couple": "Couple",
+      "best-woman": "Maid of honor",
+      "best-man": "Best man",
+      "best-person": "Witness",
+      "maid-of-honor": "First bridesmaid",
+      "matron-of-honor": "Matron of honor",
+      "man-of-honor": "Man of honor",
+      "bridesmaid": "Bridesmaid",
+      "bridesman": "Bridesman",
+      "groomsman": "Groomsman",
+      "groomswoman": "Groomswoman",
+      "junior-bridesmaid": "Junior bridesmaid",
+      "junior-groomsman": "Junior groomsman",
+      "flower-girl": "Flower girl",
+      "flower-boy": "Flower boy",
+      "flower-child": "Flower child",
+      "ring-bearer": "Ring bearer",
+      "mother-of-bride": "Mother of the bride",
+      "father-of-bride": "Father of the bride",
+      "parent-of-bride": "Parent of the bride",
+      "mother-of-groom": "Mother of the groom",
+      "father-of-groom": "Father of the groom",
+      "parent-of-groom": "Parent of the groom",
+      "grandparent": "Grandparent",
+      "sibling": "Sibling",
+      "family": "Family",
+      "friend": "Friend",
+      "officiant": "Officiant",
+      "civil-registrar": "Civil registrar",
+      "celebrant": "Priest",
+      "witness": "Witness",
+      "wedding-planner": "Wedding planner",
+      "master-of-ceremonies": "Master of ceremonies",
+      "usher": "Usher",
+      "musician": "Musician",
+      "photographer": "Photographer",
+      "helper": "Helper"
+    }
+  },
+  "schedule": {
+    "title": "Schedule",
+    "lead": "All events of your wedding. Websites, cards, and the response form pull them from here.",
+    "add": "Add event",
+    "newEvent": "New event",
+    "editEvent": "Edit event",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete event? It will also disappear from all websites.",
+    "deleted": "Event deleted",
+    "empty": "No events yet.",
+    "until": "until {time}"
+  },
+  "site": {
+    "home": "Home",
+    "dateOpen": "Date to be announced",
+    "locationOpen": "Location to be announced",
+    "countdown": "{days, plural, =0 {Today is the big day} one {# day to go} other {# days to go}}",
+    "countdownPast": "We got married",
+    "showMap": "View map",
+    "addToCalendar": "Add to calendar",
+    "website": "Website",
+    "until": "until",
+    "oclock": "{time} o'clock",
+    "navLabel": "Sections",
+    "madeWith": "Made with Traureise",
+    "previewNote": "Preview",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "common": {
+    "closeNotice": "Dismiss notification",
+    "close": "Close"
+  },
+  "footer": {
+    "label": "Legal",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "pricing": "Pricing",
+    "license": "Free software (AGPL-3.0)",
+    "terms": "Terms"
+  },
+  "pricing": {
+    "title": "Pricing",
+    "lead": "The wedding website is free. For more, you pay once per wedding – no subscription, no hidden fees.",
+    "note": "One-time prices per wedding, incl. VAT. A package is valid until 12 months after your wedding day. If you upgrade to a larger package later, you only pay the difference: what you've already paid for the wedding is credited. Sales and invoicing are handled by our payment provider.",
+    "terms": "Purchases are subject to our <terms>Terms</terms>; learn how we handle your data in our <privacy>Privacy Policy</privacy>.",
+    "free": "free",
+    "price": "{price, number, ::currency/EUR precision-integer}",
+    "once": "one-time",
+    "included": "Always included",
+    "comingSoon": "coming soon",
+    "buy": "Buy now",
+    "websiteLabel": "Which wedding is this for?",
+    "planOption": "{title} · {price, number, ::currency/EUR precision-integer}",
+    "planOptionCredit": "{title} · {price, number, ::currency/EUR precision-integer} ({credit, number, ::currency/EUR precision-integer} credited)",
+    "loginToBuy": "Sign in to purchase",
+    "createWebsiteFirst": "Create your wedding first.",
+    "onlyAdmins": "Packages are purchased by the wedding admins.",
+    "owned": "Your weddings already have this package.",
+    "checkoutFailed": "The checkout page couldn't be opened. Please try again.",
+    "tiers": {
+      "website": {
+        "name": "Website",
+        "features": [
+          "Wedding website with all sections",
+          "QR code and link for sharing",
+          "Themes, colors, and fonts",
+          "Prepare guest list, polls, and meal choices"
+        ]
+      },
+      "rsvp": {
+        "name": "RSVP",
+        "features": [
+          "Everything in “Website”",
+          "Personal response link for each household",
+          "Share via link or WhatsApp",
+          "Save the Date in your choice of design, with PDF and image export",
+          "RSVPs, meal choices, allergies, and polls",
+          "Email notifications"
+        ]
+      },
+      "invitations": {
+        "name": "Invitations",
+        "features": [
+          "Everything in “RSVP”",
+          "Invitation with envelope, in your choice of design",
+          "Send via link, WhatsApp, or email",
+          "Email reminders, automatic or one click",
+          "See who opened the card",
+          "Export as PDF (A6, A5) and image"
+        ]
+      },
+      "complete": {
+        "name": "Complete",
+        "features": [
+          "Everything in “Invitations”",
+          "Thank-you card with a personal line for each household",
+          "Engagement announcement with its own link",
+          "Export as PDF and image"
+        ]
+      }
+    }
+  },
+  "account": {
+    "title": "Account",
+    "profile": "Your details",
+    "email": "Email address",
+    "firstName": "First name",
+    "export": {
+      "title": "Download data",
+      "body": "Download all data for your account as a ZIP file: your details, your weddings with their websites, cards, schedule, and guest list (data.json), and all uploaded images.",
+      "button": "Download ZIP file",
+      "lead": "Everything you've created here."
+    },
+    "purchases": {
+      "title": "Purchases",
+      "empty": "You haven't purchased a package yet.",
+      "item": "{tier} for “{website}”",
+      "validUntil": "valid until {date}",
+      "inactive": "no longer active",
+      "purchasedAt": "purchased on {date}",
+      "purchasedBy": "purchased by {name}",
+      "pricing": "View pricing",
+      "lead": "Packages apply to one wedding."
+    },
+    "delete": {
+      "title": "Delete account",
+      "body": "This deletes your account. Weddings where you are the only collaborator will be deleted along with everything belonging to them: websites, cards, guest list, and images; their websites will no longer be accessible. Weddings you share with others remain available to them. This cannot be undone.",
+      "confirmLabel": "Enter your email address to confirm",
+      "button": "Permanently delete account",
+      "deleting": "Deleting …",
+      "lead": "Permanent. Shared weddings remain for the others.",
+      "blocked": "On these weddings you are the only admin, but not the only person. Make someone else an admin or delete the wedding first:",
+      "blockedNow": "On one of your weddings you are now the only admin. Reload the page to see which one."
+    },
+    "profileLead": "This is how you sign in."
+  },
+  "guests": {
+    "title": "Guests",
+    "backToDashboard": "Back to wedding",
+    "editWebsite": "Edit website",
+    "answerFor": {
+      "title": "Enter response for {household}",
+      "back": "Back to guest list",
+      "menu": "Enter response",
+      "change": "Change response",
+      "byCouple": "entered by you"
+    },
+    "tabs": {
+      "label": "Guests",
+      "overview": "Overview",
+      "settings": "Settings",
+      "preview": "Preview"
+    },
+    "locked": "You can prepare everything for free. Personal links, sharing via WhatsApp, and notifications require the RSVP package.",
+    "lockedLink": "View RSVP package",
+    "deletionNotice": "On {date}, we will automatically delete the guest list with all responses. If you want to keep it, download it beforehand:",
+    "overview": {
+      "title": "Overview",
+      "chartLabel": "{coming} attending, {notComing} not attending, {open} pending",
+      "coming": "Attending",
+      "notComing": "Not attending",
+      "open": "Pending",
+      "households": "{answered} of {total} households have responded",
+      "events": "By event",
+      "meals": "Meals",
+      "allergies": "Allergies and intolerances",
+      "allergyLine": "{name} ({household}): {allergies}",
+      "otherAnswers": "Other responses: {answers}",
+      "requests": "Requests for additional guests",
+      "request": "{name} – requested by {household}",
+      "addRequest": "Add to guest list",
+      "declineRequest": "Decline"
+    },
+    "status": {
+      "open": "Pending",
+      "answered": "Responded",
+      "declined": "Declined"
+    },
+    "requestStatus": {
+      "pending": "requested",
+      "added": "added to guest list",
+      "declined": "declined"
+    },
+    "list": {
+      "title": "Guest list",
+      "csv": "Download CSV",
+      "filter": "Filter by status",
+      "all": "All",
+      "filterItem": "{label} ({count})",
+      "empty": "No households yet. Add the first one.",
+      "emptyFilter": "No households with this status.",
+      "people": "{count, plural, one {# person} other {# people}}: {names}",
+      "invitedTo": "Invited to: {events}",
+      "noEvent": "no event",
+      "copyLink": "Copy link",
+      "linkCopied": "Link for {household} copied",
+      "copyFailed": "Copying didn't work.",
+      "whatsapp": "WhatsApp",
+      "whatsappDefault": "Hello '{name}', we're getting married! Please let us know via this link whether you can join us. Love, {title}",
+      "child": "{name} (child)",
+      "more": "More actions for {name}",
+      "template": "Download template",
+      "import": "Import guest list"
+    },
+    "household": {
+      "add": "Add household",
+      "addTitle": "New household",
+      "edit": "Edit",
+      "editTitle": "Edit household",
+      "lead": "A household gets one shared link and responds for all of its people.",
+      "name": "Household name",
+      "namePlaceholder": "e.g. the Weber family",
+      "people": "People",
+      "personName": "Person {n}",
+      "child": "Child",
+      "removePerson": "Remove person {n}",
+      "addPerson": "Add person",
+      "invitedTo": "Invited to",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Saved",
+      "confirmDelete": "Delete “{name}” along with all responses?",
+      "deleted": "Household deleted",
+      "delete": "Delete",
+      "personEmail": "Email address of person {n}",
+      "personEmailPlaceholder": "Email address (optional)",
+      "emailHint": "For cards and reminders by email: one send per household to all entered addresses. Without an address, you send via link or WhatsApp.",
+      "emailUnsubscribed": "This household has unsubscribed from emails. Only add addresses if they explicitly ask you to.",
+      "personalLine": "Personal line for the thank-you card (optional)",
+      "personalLinePlaceholder": "e.g. Thank you for the wonderful cake!",
+      "quickLabel": "Name",
+      "quickPlaceholder": "Name, e.g. Aunt Erika or the Weber family",
+      "quickAdd": "Add person",
+      "quickAdded": "{name} added",
+      "addGuests": "Add guests",
+      "moreAdd": "More options",
+      "addHousehold": "Add a household …",
+      "addHouseholdHint": "Family or couple: several people, one shared link."
+    },
+    "details": {
+      "show": "View responses",
+      "child": "Child",
+      "open": "pending",
+      "coming": "attending",
+      "notComing": "not attending",
+      "events": "Events: {events}",
+      "meal": "Meal: {meal}",
+      "allergies": "Allergies: {allergies}",
+      "poll": "{question} – {answer}",
+      "request": "Plus-one {name}: {status}",
+      "noAnswer": "No response yet."
+    },
+    "csv": {
+      "household": "Household",
+      "name": "Name",
+      "child": "Child",
+      "status": "Status",
+      "meal": "Meal",
+      "allergies": "Allergies",
+      "message": "Message",
+      "yes": "yes",
+      "no": "no",
+      "coming": "attending",
+      "notComing": "not attending",
+      "open": "pending"
+    },
+    "settings": {
+      "title": "RSVP settings",
+      "replyBy": "Respond by",
+      "replyByHint": "Guests can change their response until the end of this day. Afterwards, they can only view it.",
+      "events": "Events guests can RSVP to",
+      "noSchedule": "Add events in your wedding schedule first.",
+      "meal": "Meal choices",
+      "mealHint": "The dishes you agreed on with the venue. Without dishes, there is no meal choice.",
+      "dish": "Dish {n}",
+      "addDish": "Add dish",
+      "removeDish": "Remove dish {n}",
+      "mealEvent": "Meal choice for",
+      "mealEveryEvent": "all guests who are attending",
+      "notify": "Notifications",
+      "notifyModes": {
+        "off": "No emails",
+        "each": "Email on every response",
+        "daily": "Daily summary (8:00 AM)"
+      },
+      "notifyLocked": "We'll send emails once the RSVP package is active.",
+      "whatsapp": "WhatsApp message",
+      "whatsappHint": "The link is added automatically.",
+      "save": "Save settings",
+      "sections": {
+        "answers": {
+          "title": "Responses",
+          "lead": "When your guests respond and which events they can RSVP to."
+        },
+        "meal": {
+          "title": "Meal choices",
+          "lead": "The dishes you agreed on with the venue. Without dishes, the response form won't ask about food."
+        },
+        "notify": {
+          "title": "Notifications",
+          "lead": "When you receive an email about new responses."
+        },
+        "whatsapp": {
+          "title": "Message",
+          "lead": "The text you use to send the response link via WhatsApp."
+        }
+      },
+      "saving": "Saving …",
+      "notifyHints": {
+        "off": "You check the guest list yourself.",
+        "each": "Immediately, as soon as a household responds or makes a change.",
+        "daily": "One email in the morning, only if there's something new."
+      },
+      "mealEmpty": "No dishes yet, for example fish, meat, and vegetarian.",
+      "preview": {
+        "label": "How it arrives",
+        "household": "The Weber family",
+        "link": "personal response link"
+      },
+      "contents": "Content"
+    },
+    "polls": {
+      "title": "Polls",
+      "lead": "Questions for your guests, such as music requests or whether anyone needs the shuttle.",
+      "add": "Add poll",
+      "newTitle": "New poll",
+      "editTitle": "Edit poll",
+      "question": "Question",
+      "questionPlaceholder": "e.g. What music will get you onto the dance floor?",
+      "options": "Options",
+      "option": "Option {n}",
+      "addOption": "Add option",
+      "removeOption": "Remove option {n}",
+      "multiple": "Allow multiple selections",
+      "allowOther": "Allow a free-text “Other” answer",
+      "per": "Answered",
+      "scopes": {
+        "person": "by each person",
+        "household": "once per household"
+      },
+      "save": "Save poll",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleted": "Poll deleted",
+      "confirmDelete": "Delete poll “{question}”?",
+      "summary": "{options} · {per}",
+      "empty": "No polls yet."
+    },
+    "preview": {
+      "lead": "This is how your guests see the form. Nothing is saved in the preview.",
+      "sampleHousehold": "The Sample family",
+      "samplePerson1": "Alex",
+      "samplePerson2": "Sam"
+    },
+    "sending": {
+      "choose": "Sending",
+      "rsvpLink": "Response link",
+      "filter": "Filter by sending status",
+      "filters": {
+        "nicht-gesendet": "{kind} not sent",
+        "nicht-geoeffnet": "{kind} not opened",
+        "geoeffnet": "{kind} opened"
+      },
+      "counts": "{opened} of {households} households opened · {sent} sent",
+      "unlock": "Unlock package",
+      "emailLocked": "Enable email sending",
+      "sendAll": "Email everyone ({count})",
+      "sendAllTitle": "Send {kind} to {count, plural, one {# household} other {# households}} by email?",
+      "sendAllBody": "We'll send the card to all households with an email address who haven't received it yet. Emails go out gradually; you can see the progress in the list below.",
+      "sendAllConfirm": "Send now",
+      "cancel": "Cancel",
+      "queued": "{count, plural, one {# email is} other {# emails are}} being sent.",
+      "whatsapp": "WhatsApp",
+      "email": "Send email",
+      "emailQueued": "Email to {household} is being sent.",
+      "exclude": "Exclude",
+      "include": "Include again",
+      "remind": "Send reminder",
+      "reminderQueued": "Reminder to {household} is being sent.",
+      "remindAll": "Remind all pending ({count})",
+      "remindAllTitle": "Remind {count, plural, one {# pending household} other {# pending households}}?",
+      "remindAllBody": "{email, plural, =0 {} one {# household will receive an email. } other {# households will receive an email. }}{whatsapp, plural, =0 {} one {For # household without an email address, open WhatsApp afterwards.} other {For # households without an email address, open WhatsApp afterwards.}}",
+      "remindAllConfirm": "Remind",
+      "remindersQueued": "{count, plural, one {# reminder is} other {# reminders are}} being sent by email.",
+      "whatsappListTitle": "Remind via WhatsApp",
+      "whatsappListBody": "These households have no email address. Open WhatsApp for each one individually.",
+      "channelEmail": "Email: {email}",
+      "channelLink": "Link or WhatsApp",
+      "channelUnsubscribed": "No emails requested",
+      "status": {
+        "notSent": "Not sent",
+        "queued": "Email is being sent",
+        "failed": "Email failed",
+        "excluded": "Excluded",
+        "sent": {
+          "email": "Sent by email on {date}",
+          "whatsapp": "Shared via WhatsApp on {date}",
+          "link": "Link copied on {date}",
+          "manual": "Marked as sent on {date}"
+        },
+        "opened": "Opened on {date}"
+      },
+      "waitsForDate": "Sending is available once your wedding has a date.",
+      "setDate": "Enter a date",
+      "markSent": "Mark as sent",
+      "markedSent": "{kind} for {household} marked as sent",
+      "unmarkSent": "Not sent after all",
+      "markAll": "Mark all as sent ({count})",
+      "markAllTitle": "Mark {kind} as sent for {count, plural, one {# household} other {# households}}?",
+      "markAllBody": "For cards you sent yourself, for example via WhatsApp from your phone, in person, or by post. Households will then also see the card via their personal link.",
+      "markAllConfirm": "Mark as sent",
+      "markedAll": "{count, plural, one {# household} other {# households}} marked as sent"
+    },
+    "versions": {
+      "label": "Versions",
+      "choose": "{item}",
+      "saved": "Version for {household} saved"
+    },
+    "import": {
+      "title": "Import guest list",
+      "lead": "Upload an Excel or CSV file. You'll review everything before anything is saved. The template shows which columns are available.",
+      "back": "Back to guest list",
+      "template": "Download template",
+      "file": "Choose file",
+      "fileHint": "Excel (.xlsx) or CSV, up to 1 MB and 1,000 rows.",
+      "reading": "Reading file …",
+      "fileErrors": {
+        "empty": "This file is empty.",
+        "too_large": "This file is larger than 1 MB.",
+        "unreadable": "We couldn't read this file. Please use an Excel file (.xlsx) or CSV.",
+        "no_name_column": "The file is missing the “Name” column. The template shows the required layout.",
+        "too_many_rows": "The file has more than 1,000 rows. Please split it up."
+      },
+      "columns": {
+        "name": "Name",
+        "household": "Household",
+        "child": "Child",
+        "email": "Email",
+        "allergies": "Allergies",
+        "personalLine": "Personal line",
+        "unnamedColumn": "Column"
+      },
+      "fields": {
+        "name": "Name",
+        "household": "Household",
+        "child": "Child",
+        "email": "Email",
+        "allergies": "Allergies",
+        "personalLine": "Personal line",
+        "events": "Invitations"
+      },
+      "line": "Row {line}",
+      "values": "{name} · Household: {household}",
+      "noHousehold": "none",
+      "problems": {
+        "title": "Rows with problems ({count})",
+        "lead": "Fix these rows or skip them.",
+        "none": "No problems."
+      },
+      "problem": "{field}: {message}",
+      "skipped": {
+        "title": "Skipped ({count})",
+        "row": "Row {line} ({name}) will be skipped.",
+        "undo": "Undo"
+      },
+      "duplicates": {
+        "title": "Possible duplicates ({count})",
+        "lead": "These people already exist or appear more than once in the file. Decide for each row.",
+        "byName": "same name",
+        "byEmail": "same email address",
+        "existing": "Already in the list: {name} (household {household})",
+        "existingEmail": "Already in the list: {name} (household {household}, {email})",
+        "row": "Also in row {line} of the file",
+        "claimed": "is already being overwritten by row {line}"
+      },
+      "skip": "Skip",
+      "skipAll": "Skip all",
+      "addAnyway": "Add anyway",
+      "addAllAnyway": "Add all anyway",
+      "added": "Will be added anyway.",
+      "overwrite": "Overwrite {name} in {household}",
+      "overwritten": "Overwrites {name}.",
+      "overwriteHint": "Empty cells keep the existing value.",
+      "edit": "Fix",
+      "editTitle": "Fix row {line}",
+      "apply": "Apply",
+      "cancel": "Cancel",
+      "yes": "yes",
+      "no": "no",
+      "unset": "(empty)",
+      "inviteLabel": "Invited to {event}",
+      "plan": {
+        "title": "Will be imported",
+        "none": "Nothing to import yet.",
+        "new": "New",
+        "join": "Joins an existing household",
+        "overwrite": "Overwrites",
+        "people": "{count, plural, one {# person} other {# people}}: {names}",
+        "overwriteLine": "{name} (existing person)"
+      },
+      "warnings": {
+        "ignored_columns": "These columns are ignored: {columns}",
+        "conflicting_values": "Household {household}: the rows conflict on “{field}”; the first value is used.",
+        "ambiguous_household": "There are several households named {household}. The guests will be placed in a new household.",
+        "fieldPersonalLine": "Personal line",
+        "fieldEvents": "Invitations",
+        "unsubscribed_household": "Household {household} has unsubscribed from emails, so we won't import the email addresses from the file. If someone wants to receive emails again, enter the address when editing the household."
+      },
+      "submit": "Import",
+      "importing": "Importing …",
+      "done": "{households, plural, one {# household} other {# households}}, {people, plural, one {# person} other {# people}}, {overwritten} overwritten",
+      "outdated": "The guest list has changed. Please review the rows again.",
+      "rowAction": "{action} (row {line})",
+      "needsDecision": "Please decide what to do with this row.",
+      "undecided": "{count, plural, one {One row still needs a decision: {lines}} other {# rows still need a decision: {lines}}}",
+      "stale": "The review couldn't be updated. Please check again.",
+      "recheck": "Check again"
+    }
+  },
+  "rsvp": {
+    "pageTitle": "Your response · {title}",
+    "formLabel": "Response form",
+    "greeting": "Hello {household}!",
+    "answerTitle": "Your response",
+    "replyBy": "Please respond by {date}.",
+    "previewNote": "Preview: this is how the form looks for your guests. Nothing is saved here.",
+    "closed": "The response deadline has passed. Here you can see your response. If anything changes, please contact {title} directly.",
+    "answered": "Thank you for your response! You can change it here at any time.",
+    "answeredUntil": "Thank you for your response! You can change it here until {date}.",
+    "answeredByCouple": "{title} have already entered your response for you. You can change it here.",
+    "coupleNote": "You're entering the response for {household}, for example after a phone call. It counts like a response via the link; if the household later opens their link, they'll see what you entered and can change it.",
+    "savedByCouple": "Response for {household} saved.",
+    "saveByCouple": "Save response",
+    "child": "Child",
+    "attendingLabel": "Is {name} attending?",
+    "yes": "I'll be there",
+    "no": "Sorry, I can't make it",
+    "events": "I'm attending",
+    "event": "{name} · {date}, {time} o'clock",
+    "meal": "Meal",
+    "allergies": "Allergies and intolerances",
+    "allergiesPlaceholder": "e.g. nuts, lactose",
+    "other": "Other",
+    "otherLabel": "Other answer: {question}",
+    "householdQuestions": "A couple more questions",
+    "bringSomeone": "Would you like to bring someone?",
+    "bringSomeoneHint": "Write down the name. The couple decides, and you'll see the outcome here.",
+    "requestLine": "{name}: {status}",
+    "requestName": "Name of companion {n}",
+    "addRequest": "Another person",
+    "requestStatus": {
+      "pending": "requested",
+      "added": "confirmed",
+      "declined": "unfortunately not possible"
+    },
+    "message": "Message to {title}",
+    "saved": "Thank you! Your response has been saved.",
+    "submit": "Send response",
+    "update": "Change response",
+    "inactiveTitle": "This link is not active yet",
+    "inactiveBody": "You'll be able to respond here soon. Please check back later.",
+    "allergiesHint": "Optional. Only the couple sees this so they can inform the caterer. It will be deleted with the guest list after the wedding."
+  },
+  "cards": {
+    "labels": {
+      "eyebrow": {
+        "saveTheDate": "Save the Date",
+        "invitation": "Invitation",
+        "thankYou": "Thank you",
+        "engagement": "We're engaged"
+      },
+      "replyBy": "Please respond by {date}",
+      "time": "{time} o'clock",
+      "dateTbd": "Date to be announced"
+    },
+    "defaults": {
+      "saveTheDate": {
+        "heading": "Save the date",
+        "text": "Invitation to follow",
+        "message": "Hello {name}, please mark the date! Here's our Save the Date. Love"
+      },
+      "invitation": {
+        "heading": "We're getting married",
+        "text": "We'd be delighted to celebrate this day with you.",
+        "message": "Hello {name}, here is your invitation to our wedding. You can also respond via the link. Love"
+      },
+      "thankYou": {
+        "heading": "Thank you from the bottom of our hearts",
+        "text": "Thank you for making our day so special.",
+        "message": "Hello {name}, thank you! Love"
+      },
+      "engagement": {
+        "heading": "We're engaged",
+        "text": "We're over the moon and wanted to be the first to tell you.",
+        "message": "We're engaged! Take a look at our engagement announcement."
+      }
+    },
+    "reminderMessage": "Hello {name}, just a quick reminder: please let us know via this link whether you'll be joining our wedding. Love",
+    "sampleHousehold": "The Example family",
+    "calendarTitle": "Wedding of {couple}",
+    "firstVersionLabel": "Default"
+  },
+  "letter": {
+    "to": "To {name}",
+    "toEveryone": "For you",
+    "everyone": "you",
+    "open": "Open letter for {name}",
+    "hint": "Tap to open",
+    "label": {
+      "saveTheDate": "Save the Date from {names}",
+      "invitation": "Invitation from {names}",
+      "thankYou": "Thank-you card from {names}",
+      "engagement": "Engagement announcement from {names}"
+    },
+    "toForm": "Go to response",
+    "calendar": "Add to calendar",
+    "website": "Go to website",
+    "engagementTitle": "{title} · Engagement",
+    "inactiveTitle": "This card isn't available yet",
+    "inactiveBody": "Please check back later."
+  },
+  "unsubscribe": {
+    "title": "No more emails",
+    "body": "Would you like to stop receiving emails about {couple}'s wedding? We'll delete all email addresses for {household} from their guest list. Your link will still work.",
+    "confirm": "Stop sending emails",
+    "done": "Done: {household} will no longer receive emails about {couple}'s wedding. The saved addresses have been deleted."
+  },
+  "cardKinds": {
+    "saveTheDate": "Save the Date",
+    "invitation": "Invitation",
+    "thankYou": "Thank-you card",
+    "engagement": "Engagement announcement"
+  },
+  "cardEditor": {
+    "back": "Back to wedding",
+    "openPreview": "Preview with envelope",
+    "formLabel": "Design card",
+    "preview": "Preview",
+    "previewTitle": "Preview",
+    "previewNote": "Preview: this is how your card looks to guests. Nothing is saved or counted here.",
+    "backToEditor": "Back to editing",
+    "locked": "Designing and previewing are free. Links, export, and email sending require the appropriate package for this website.",
+    "lockedLink": "View packages",
+    "design": "Design",
+    "theme": "Theme",
+    "palette": "Colors",
+    "layout": "Layout",
+    "fonts": "Fonts",
+    "fontsDefault": "As in the theme",
+    "content": "Content",
+    "photo": "Photo",
+    "fields": {
+      "heading": "Heading",
+      "names": "Your names",
+      "place": "Place",
+      "eventId": "Event from the schedule",
+      "time": "Time",
+      "venue": "Venue",
+      "text": "Text",
+      "eyebrow": "Line above the names"
+    },
+    "noEvent": "No event (wedding date)",
+    "fromSchedule": "from the schedule",
+    "showReplyBy": "Show response deadline on the card",
+    "showReplyByUnset": "Show response deadline (set in guest settings)",
+    "personalLineHint": "Enter a personal line for each household in the guest list. The preview shows an example.",
+    "samplePersonalLine": "Thank you for being there!",
+    "sending": "Sending",
+    "envelope": "Open with envelope",
+    "message": "Text for WhatsApp and email",
+    "messageHint": "For WhatsApp, email, and the guest list.",
+    "reminderDays": "Automatic reminders (days before the response deadline)",
+    "reminderDaysHint": "For example “14, 3”. By email only, and only to households that haven't responded yet. Leave empty for no automatic reminders.",
+    "reminderMessage": "Reminder message",
+    "save": "Save",
+    "saving": "Saving …",
+    "saved": "Saved",
+    "dateOpen": "Date to be announced",
+    "messageHintEngagement": "For WhatsApp, email, and the guest list; for the public link, the text appears before the link.",
+    "offlineWebsites": "Households whose website version isn't published yet won't see a website link on this card.",
+    "waitsForDate": "No date yet: the card says “Date to be announced”. Sending and exporting will be available once you've entered a date.",
+    "setDate": "Enter a date",
+    "versions": "Versions",
+    "export": "Export",
+    "formats": {
+      "a6": "PDF (A6)",
+      "a5": "PDF (A5)",
+      "png": "Image (PNG)"
+    },
+    "saveAndClose": "Save and close",
+    "saveOptions": "More save options"
+  },
+  "forms": {
+    "messageHint": "'{name}' is replaced with the name of the household.",
+    "messageDefault": "Leave empty to use the default text.",
+    "messageCount": "{count} of {max} characters",
+    "dateOptional": "Date (optional)",
+    "datePlaceholder": "TT.MM.JJJJ",
+    "timePlaceholder": "HH:MM",
+    "openCalendar": "Open calendar",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
+  },
+  "share": {
+    "copyLink": "Copy link",
+    "copyText": "Copy text and link",
+    "linkCopied": "Link copied",
+    "copyFailed": "Copying didn't work. Please select the link and copy it yourself.",
+    "whatsapp": "WhatsApp",
+    "whatsappShare": "Share via WhatsApp",
+    "title": "Share website",
+    "qrAlt": "QR code for {url}",
+    "download": "Download QR code",
+    "copyQr": "Copy QR code",
+    "qrCopied": "QR code copied",
+    "urlLabel": "Website link",
+    "button": "Share"
+  },
+  "weddings": {
+    "listTitle": "Your weddings",
+    "listLead": "Each wedding has its own guest list, cards, website, and packages.",
+    "new": "New wedding",
+    "open": "Open",
+    "all": "All weddings",
+    "switcher": "Switch wedding",
+    "tabs": {
+      "label": "Wedding sections",
+      "preparation": "Preparation",
+      "wedding": "Wedding",
+      "guests": "Guest list",
+      "schedule": "Schedule"
+    },
+    "breadcrumb": "Navigation",
+    "dateOpen": "Date to be announced",
+    "form": {
+      "title": "Your wedding",
+      "lead": "That's all we need to get started. This creates your engagement announcement, Save the Date, website, invitation, and thank-you card. Everything can be changed later.",
+      "submit": "Create wedding"
+    },
+    "fields": {
+      "titleLabel": "Your names",
+      "titlePlaceholder": "Anna & Ben",
+      "hasDate": "Do you have a date yet?",
+      "yes": "Yes",
+      "no": "Not yet",
+      "dateLabel": "Wedding date",
+      "locationLabel": "Location (optional)",
+      "timezoneLabel": "Time zone",
+      "slugLabel": "Address of your wedding",
+      "slugHint": "For the engagement announcement link and the calendar entry. Your website versions have their own addresses.",
+      "slugChangeHint": "With a new address, links to the engagement announcement and calendar entry that you've already shared will stop working – there is no redirect. Your guests' personal links remain valid."
+    },
+    "details": {
+      "open": "Edit details",
+      "title": "Your wedding",
+      "lead": "Names, date, and location apply to all cards and website versions. Anything you've edited directly in a card stays as it is.",
+      "sections": {
+        "names": {
+          "title": "Names and date",
+          "lead": "This is how you appear on every card and website version."
+        },
+        "place": {
+          "title": "Location",
+          "lead": "Shown on the Save the Date and the website. Once found on the card, the location search in the schedule also starts there."
+        },
+        "address": {
+          "title": "Time zone and address",
+          "lead": "The time zone applies to all times and calendar entries, the address to the engagement announcement link."
+        },
+        "delete": {
+          "title": "Delete wedding",
+          "lead": "Deletes the wedding along with all cards, website versions, the guest list, and images. This cannot be undone."
+        }
+      },
+      "contents": "Content",
+      "submit": "Save",
+      "saving": "Saving …",
+      "saved": "Saved"
+    },
+    "home": {
+      "welcome": "Welcome back, {names}",
+      "welcomeFirst": "Glad you're here, {names}",
+      "wish": "We hope everything goes smoothly until the big day.",
+      "countdown": "{days, plural, =0 {Today is the big day} one {# day to go} other {# days to go}}",
+      "dateOpen": "Date to be announced",
+      "timeline": "Your steps",
+      "when": {
+        "engagement": "As soon as you're engaged",
+        "saveTheDate": "6–12 months before",
+        "website": "Before the invitations",
+        "invitation": "3–4 months before",
+        "thankYou": "After the wedding"
+      },
+      "timing": {
+        "now": "Now",
+        "until": "until {date}",
+        "by": "By {date}",
+        "from": "From {date}",
+        "range": "{start} – {end}",
+        "catchUp": "Catch up now",
+        "recommended": "recommended by {date}",
+        "setDate": "Enter a date"
+      },
+      "continue": "Continue",
+      "openStep": "Edit",
+      "done": "Done",
+      "status": {
+        "engagementShared": "Shared · one link for everyone",
+        "household": "{opened} of {households} households opened · {sent} sent",
+        "noHouseholds": "Draft · no households in the guest list yet",
+        "waitsForDate": "Draft · waiting for your date",
+        "websiteOnline": "{online, plural, one {Published} other {# versions published}}",
+        "websiteDraft": "Draft · not published yet"
+      },
+      "share": "Share",
+      "send": "Send",
+      "view": "View",
+      "plan": "Package: {tier}",
+      "upgrade": "Choose a package",
+      "purchaseThanks": "Thanks for your purchase! Once payment is confirmed, your package will be activated for this wedding.",
+      "websitePreviewAlt": "Preview of the website",
+      "cardPreviewAlt": "Preview: {item}",
+      "shareTitle": "Share {item}",
+      "settings": "Wedding"
+    },
+    "delete": {
+      "button": "Delete wedding",
+      "title": "Delete wedding?",
+      "body": "“{title}” will be permanently deleted along with all cards, website versions, the guest list, and images. Guests will no longer be able to open their links afterwards.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently",
+      "done": "Wedding deleted"
+    },
+    "versions": {
+      "label": "Versions",
+      "menu": "Version: {label}",
+      "add": "+ Version",
+      "addItem": "New version",
+      "addTitle": "New version: {item}",
+      "addLead": "For example, one for family and one for friends. You choose in the guest list who gets which version.",
+      "addLeadEngagement": "Each version has its own link.",
+      "addLeadWebsite": "Each version has its own address and is a draft until you publish it. In the guest list, you choose which version the cards of a household link to.",
+      "name": "Version name",
+      "namePlaceholder": "Family",
+      "copyFrom": "Copy of",
+      "submit": "Create version",
+      "cancel": "Cancel",
+      "locked": "Additional versions require a package",
+      "created": "Version created",
+      "rename": "Rename",
+      "renameTitle": "Rename version",
+      "save": "Save",
+      "renamed": "Renamed",
+      "delete": "Delete version",
+      "deleteTitle": "Delete “{label}”?",
+      "deleteBody": "Households using this version will then get the first version. Anything already sent stays sent.",
+      "deleteConfirm": "Delete permanently",
+      "deleted": "Version deleted",
+      "fromTemplate": "Create from template",
+      "fromCopy": "Copy of a version",
+      "designFrom": "Design from",
+      "fromTemplateHint": "The sections of the template, with the design of the selected version."
+    },
+    "items": {
+      "engagement": "Engagement announcement",
+      "saveTheDate": "Save the Date",
+      "website": "Wedding website",
+      "invitation": "Invitation",
+      "thankYou": "Thank-you card"
+    },
+    "members": {
+      "title": "People",
+      "leadAdmin": "Who is collaborating on this wedding. Editors can edit everything; admins can also invite people, purchase packages, and delete the wedding.",
+      "leadEditor": "Who is collaborating on this wedding. Only admins can invite people and change roles.",
+      "roles": {
+        "admin": "Admin",
+        "editor": "Editor"
+      },
+      "you": "(you)",
+      "contact": "Contact person",
+      "contactLabel": "Contact person for guests",
+      "contactHint": "Responses from your guests to cards and reminders go to this person.",
+      "contactChanged": "Contact person changed",
+      "roleOf": "Role of {name}",
+      "roleChanged": "Role changed",
+      "remove": "Remove",
+      "removeLabel": "Remove {name}",
+      "removeTitle": "Remove {name}?",
+      "removeBody": "{name} won't be able to open “{title}” again until you invite them.",
+      "removed": "{name} removed",
+      "cancel": "Cancel",
+      "invitations": {
+        "title": "Pending invitations",
+        "details": "{role} · valid until {date}",
+        "withdraw": "Withdraw",
+        "withdrawLabel": "Withdraw invitation to {email}",
+        "withdrawn": "Invitation withdrawn"
+      },
+      "invite": {
+        "title": "Invite person",
+        "email": "Email address",
+        "role": "Role",
+        "hint": "The person receives a link by email that is valid for 14 days. They don't need an account yet.",
+        "submit": "Invite",
+        "sending": "Sending …",
+        "sent": "Invitation sent to {email}"
+      },
+      "leave": {
+        "button": "Leave wedding",
+        "title": "Leave wedding?",
+        "body": "You won't be able to open “{title}” again until someone invites you.",
+        "confirm": "Leave"
+      }
+    }
+  }
+}
