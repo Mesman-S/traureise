@@ -18,7 +18,7 @@ import {
   type SharedVia,
 } from "@/domain/cards";
 import { findFontPairing } from "@/domain/fonts";
-import { householdEmails, householdStatus, isReplyOpen, type Household } from "@/domain/guests";
+import { householdEmails, isHouseholdComplete, isReplyOpen, type Household } from "@/domain/guests";
 import { uploadPath } from "@/domain/images";
 import { cardLayoutsFor, resolveDesign, type CardLayout, type ResolvedDesign, type ThemeManifest } from "@/domain/theme";
 import { firstVersion, needsDate, VERSION_FEATURES } from "@/domain/weddings";
@@ -513,13 +513,13 @@ export class SendReminders {
     const ctx = await loadGuestContext(this.deps, wedding);
     const byEmail = ctx.can("emailReminders");
     if (!ctx.sending && !byEmail) throw new LockedError();
-    // Reminders are about answering: they stop at the reply-by date and for households that answered.
+    // Reminders are about answering: they stop at the reply-by date and only once everyone answered.
     if (!isReplyOpen(ctx.settings.replyBy, wedding.timezone, ctx.now)) throw new ValidationError({ _: "closed" });
     const deliveries = (await this.deps.cards.listDeliveries(weddingId)).filter((d) => d.kind === "invitation");
     const all = await this.deps.guests.listHouseholds(weddingId);
-    const chosen = target === "all" ? all.filter((h) => householdStatus(h) === "open") : all.filter((h) => h.id === target.householdId);
+    const chosen = target === "all" ? all.filter((h) => !isHouseholdComplete(h)) : all.filter((h) => h.id === target.householdId);
     if (target !== "all" && chosen.length === 0) throw new NotFoundError();
-    if (target !== "all" && householdStatus(chosen[0]!) !== "open") throw new ValidationError({ _: "answered" });
+    if (target !== "all" && isHouseholdComplete(chosen[0]!)) throw new ValidationError({ _: "answered" });
     const households = chosen.filter((h) => !deliveries.find((d) => d.householdId === h.id)?.excluded);
     const emailIds = byEmail && ctx.versionsOf("invitation").length > 0 ? households.filter((h) => householdEmails(h).length > 0).map((h) => h.id) : [];
     const queued = emailIds.length ? await this.deps.cards.queueMail("reminder", "invitation", emailIds, ctx.now) : 0;
@@ -609,7 +609,7 @@ export class RunMailJobs {
     if (householdEmails(household).length === 0) return "no_email";
     if (queued.channel === "card" ? !ctx.cardActive(card.kind) || !ctx.can("emailSending") : !ctx.can("emailReminders")) return "locked";
     if (queued.channel === "card" && needsDate(card.kind) && !ctx.wedding.weddingDate) return "no_date";
-    if (queued.channel === "reminder" && household.respondedAt) return "answered";
+    if (queued.channel === "reminder" && isHouseholdComplete(household)) return "answered";
     if (queued.channel === "reminder" && !isReplyOpen(ctx.settings.replyBy, ctx.wedding.timezone, ctx.now)) return "closed";
     try {
       if (queued.channel === "reminder") await this.sendReminder(ctx, card, household);
@@ -692,7 +692,7 @@ export class RunMailJobs {
       const sent = sentAt(delivery ? { ...delivery, openedAt: null } : null);
       // The days come from the household's invitation version.
       const card = ctx.cardFor(household.id, "invitation");
-      if (!card || householdEmails(household).length === 0 || household.respondedAt || !delivery || delivery.excluded || !sent) continue;
+      if (!card || householdEmails(household).length === 0 || isHouseholdComplete(household) || !delivery || delivery.excluded || !sent) continue;
       const offset = reminderDue({ replyBy: ctx.settings.replyBy, days: card.reminderDays, lastOffset: delivery.reminderOffset, sentAt: sent, timeZone: ctx.wedding.timezone, now: ctx.now });
       if (offset === null || !(await this.deps.cards.claimAutomaticReminder(household.id, offset, this.deps.clock.now()))) continue;
       try {

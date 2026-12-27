@@ -205,8 +205,16 @@ export class DrizzleGuestRepository implements GuestRepository {
       for (const { guestId, ...answer } of response.people) {
         await tx.update(guests).set(answer).where(and(eq(guests.id, guestId), eq(guests.householdId, householdId)));
       }
-      await tx.update(households).set({ pollAnswers: response.pollAnswers, message: response.message, respondedAt: at, answeredBy: by }).where(eq(households.id, householdId));
-      if (response.requests.length > 0) {
+      await tx
+        .update(households)
+        .set({
+          ...(response.pollAnswers === undefined ? {} : { pollAnswers: response.pollAnswers }),
+          ...(response.message === undefined ? {} : { message: response.message }),
+          respondedAt: at,
+          answeredBy: by,
+        })
+        .where(eq(households.id, householdId));
+      if (response.requests && response.requests.length > 0) {
         await tx.insert(guestRequests).values(response.requests.map((name) => ({ householdId, name, createdAt: at })));
       }
     });

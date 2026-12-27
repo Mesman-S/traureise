@@ -26,9 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${(await getTranslations("guests"))("title")} · ${page.wedding.title}` };
 }
 
-const STATUSES: HouseholdStatus[] = ["open", "answered", "declined"];
+const STATUSES: HouseholdStatus[] = ["open", "partial", "answered", "declined"];
 /** The dot in a household's margin: filled once it answered, hollow while open. */
-const STATUS_DOT: Record<HouseholdStatus, string> = { open: "border border-primary/50", answered: "bg-primary", declined: "bg-primary/35" };
+const STATUS_DOT: Record<HouseholdStatus, string> = { open: "border border-primary/50", partial: "bg-primary/60", answered: "bg-primary", declined: "bg-primary/35" };
 /** Filters by what happened with the chosen card ("Einladung nicht geöffnet"). */
 const DELIVERY_FILTERS = {
   "nicht-gesendet": (s: DeliveryStatus) => s === "notSent" || s === "queued" || s === "failed",
@@ -118,6 +118,7 @@ async function Overview({ page }: { page: GuestPage }) {
         <ResponseBar parts={parts} label={t("chartLabel", people)} />
         <p className="text-sm text-muted-foreground" data-testid="overview-households">
           {t("households", overview.households)}
+          {overview.households.partial > 0 && <span> · {t("partialHouseholds", overview.households)}</span>}
         </p>
       </div>
       {(overview.events.length > 0 || showMeals || overview.polls.length > 0 || overview.allergies.length > 0) && (
@@ -210,7 +211,7 @@ async function HouseholdDetails({ entry, page }: { entry: GuestListEntry; page: 
             ))}
           </ul>
         )}
-        {!entry.respondedAt && <p className="text-muted-foreground">{t("noAnswer")}</p>}
+        {entry.status === "open" && <p className="text-muted-foreground">{t("noAnswer")}</p>}
         <Link href={`/hochzeiten/${page.wedding.id}/gaeste/${entry.id}/antwort`} className="inline-flex items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">
           <ClipboardPen className="size-4" aria-hidden />
           {entry.respondedAt ? tAnswer("change") : tAnswer("menu")}
@@ -246,7 +247,7 @@ export default async function GuestsPage({ params, searchParams }: Props) {
   const versionLabel = (entry: GuestListEntry, kind: HouseholdCardKind) => page.versionChoices.find((c) => c.item === kind)?.versions.find((v) => v.id === entry.versions[kind])?.label ?? null;
   const locked = page.billingEnabled && !page.sending;
   const { role } = (await loadWeddingFrame(id)).wedding;
-  const openHouseholds = page.households.filter((h) => h.status === "open");
+  const openHouseholds = page.households.filter((h) => h.status === "open" || h.status === "partial");
   const remindable = page.replyOpen && (page.sending || page.emailReminders);
   const counts = card ? cardCounts(page.households.map((h) => h.deliveries[card.kind])) : null;
   const recipients = card ? emailRecipients(page.households.map((h) => ({ ...h, delivery: h.deliveries[card.kind] }))).length : 0;
@@ -392,7 +393,7 @@ export default async function GuestsPage({ params, searchParams }: Props) {
             {shown.map((h) => {
               const household = h.link ? { id: h.id, name: h.name, emails: householdEmails(h), link: h.link } : null;
               const delivery = card ? (h.deliveries[card.kind] ?? null) : null;
-              const canRemind = !!household && h.status === "open" && remindable && (!card || card.kind === "invitation");
+              const canRemind = !!household && (h.status === "open" || h.status === "partial") && remindable && (!card || card.kind === "invitation");
               return (
                 <li key={h.id} className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 px-4 py-4 sm:px-5" data-testid="household">
                   <span className={cn("mt-2 size-2.5 rounded-full", STATUS_DOT[h.status])} aria-hidden />

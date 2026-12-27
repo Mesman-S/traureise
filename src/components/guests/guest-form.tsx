@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type { GuestForm as GuestFormData } from "@/application/guests";
-import { mealApplies, type Poll, type PollAnswer } from "@/domain/guests";
+import { householdStatus, mealApplies, type Poll, type PollAnswer } from "@/domain/guests";
 import type { FieldErrors } from "@/domain/result";
 import type { ActionResult } from "@/lib/action-result";
 import { dateFromIso } from "@/lib/format";
@@ -99,6 +99,8 @@ export function GuestForm({
   const [requests, setRequests] = useState<string[]>([""]);
   const readOnly = form.state === "closed";
   const byCouple = form.state === "couple";
+  const status = householdStatus(household);
+  const partialSaved = Object.values(people).some((p) => p.attending === null);
   const date = (iso: string, style: "long" | "full" = "long") => format.dateTime(dateFromIso(iso), { dateStyle: style, timeZone: "UTC" });
   const update = (id: string, patch: Partial<PersonState>) => setPeople((all) => ({ ...all, [id]: { ...all[id]!, ...patch } }));
 
@@ -160,13 +162,15 @@ export function GuestForm({
           {t("coupleNote", { household: household.name })}
         </p>
       )}
-      {!readOnly && !byCouple && household.respondedAt && !saved && (
+      {!readOnly && !byCouple && status !== "open" && !saved && (
         <p className="site-surface rounded-xl p-4 text-sm" role="note" data-testid="answered-note">
-          {household.answeredBy === "couple"
-            ? t("answeredByCouple", { title: website.title })
-            : form.replyBy
-              ? t("answeredUntil", { date: date(form.replyBy) })
-              : t("answered")}
+          {status === "partial"
+            ? t("partialAnswered")
+            : household.answeredBy === "couple"
+              ? t("answeredByCouple", { title: website.title })
+              : form.replyBy
+                ? t("answeredUntil", { date: date(form.replyBy) })
+                : t("answered")}
         </p>
       )}
 
@@ -189,6 +193,10 @@ export function GuestForm({
                 <label className="site-choice">
                   <input type="radio" name={`${key}.attending`} checked={state.attending === false} onChange={() => update(p.id, { attending: false })} />
                   {t("no")}
+                </label>
+                <label className="site-choice">
+                  <input type="radio" name={`${key}.attending`} checked={state.attending === null} onChange={() => update(p.id, { attending: null })} />
+                  {t("notAnswered")}
                 </label>
               </div>
               <FormError code={errors[`${key}.attending`]} />
@@ -306,12 +314,12 @@ export function GuestForm({
         <FormError code={errors._ ?? errors.people} />
         {saved && (
           <p role="status" className="font-medium" data-testid="guest-form-saved">
-            {byCouple ? t("savedByCouple", { household: household.name }) : t("saved")}
+            {byCouple ? t("savedByCouple", { household: household.name }) : partialSaved ? t("savedPartial") : t("saved")}
           </p>
         )}
         {!readOnly && (
           <button type="submit" className="site-submit" disabled={pending || !save}>
-            {byCouple ? t("saveByCouple") : household.respondedAt ? t("update") : t("submit")}
+            {byCouple ? t("saveByCouple") : status !== "open" || household.respondedAt ? t("update") : t("submit")}
           </button>
         )}
       </div>

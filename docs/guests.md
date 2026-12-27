@@ -3,7 +3,8 @@
 Couples keep their guest list in Traureise and send each household a personal link. The link is also
 where the household gets its Save the Date, invitation and thank-you card ([cards](cards.md)). Guests answer in one
 form: who is coming, to which events, the meal, allergies and intolerances, the couple's own questions,
-requests to bring someone else, and a message. The couple sees the answers on the **Gäste** page.
+requests to bring someone else, and a message. A household can answer for only some people and continue later
+with the same link; people without an answer stay pending. The couple sees the answers on the **Gäste** page.
 
 ## For couples
 
@@ -14,7 +15,7 @@ It has three tabs:
   that household, **Ablehnen** declines; the household sees the outcome on its link). Then a response bar of
   everyone (kommen, kommen nicht, offen, with open answers hatched), how many households have answered, and
   only the counts there are: per event, per dish, per poll answer, the allergy list. Below is the guest list,
-  one row per household: its people, a status filter (offen, geantwortet, abgesagt), **Link kopieren** and
+  one row per household: its people, a status filter (offen, teilweise, geantwortet, abgesagt), **Link kopieren** and
   **WhatsApp** (or, for a chosen card, its send buttons), and a menu with the reminder, marking a card as sent
   by hand, leaving a household out, editing and deleting. Each row opens the household's answers. A **CSV**
   export lists every person with their answers.
@@ -46,8 +47,9 @@ opens its link later, it sees what was entered and can change it; its answer the
 
 **WhatsApp** opens `https://wa.me/?text=…` with the text and link, in your own WhatsApp. Traureise sends
 nothing to WhatsApp or anyone else. **Erinnerung senden** sends a reminder to a household that has not
-answered (an email where there is an address and the Einladungen package, otherwise WhatsApp), and the
-invitation can send reminders automatically ([Reminders](cards.md#reminders)).
+answered or is only partially answered (an email where there is an address and the Einladungen package,
+otherwise WhatsApp), and the invitation can send reminders automatically ([Reminders](cards.md#reminders)).
+Reminders stop only when every person in the household has answered.
 
 ## Importing a guest list
 

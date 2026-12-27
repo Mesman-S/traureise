@@ -231,6 +231,32 @@ describe("DrizzleGuestRepository", () => {
     expect(after.requests[0]).toMatchObject({ status: "added", decidedAt: at });
   });
 
+  it("patches partial answers without changing omitted people or household fields", async () => {
+    const household = await newHousehold();
+    const [clara, max] = household.people;
+    const first = new Date("2026-10-18T10:00:00Z");
+    await repo.saveResponse(
+      household.id,
+      {
+        people: [{ guestId: clara!.id, attending: true, eventIds: [party], mealOptionId: null, allergies: "Nüsse", pollAnswers: {} }],
+        pollAnswers: { s: { optionIds: [], other: "Taxi" } },
+        message: "Bis bald",
+        requests: [],
+      },
+      first,
+      "guest",
+    );
+    await repo.saveResponse(household.id, { people: [{ guestId: max!.id, attending: false, eventIds: [], mealOptionId: null, allergies: "", pollAnswers: {} }] }, new Date("2026-10-18T11:00:00Z"), "guest");
+    let saved = (await repo.findHousehold(weddingId, household.id))!;
+    expect(saved.people.map((p) => [p.name, p.attending])).toEqual([["Clara", true], ["Max", false]]);
+    expect(saved).toMatchObject({ message: "Bis bald", pollAnswers: { s: { optionIds: [], other: "Taxi" } } });
+
+    await repo.saveResponse(household.id, { people: [{ guestId: clara!.id, attending: null, eventIds: [], mealOptionId: null, allergies: "", pollAnswers: {} }] }, new Date("2026-10-18T12:00:00Z"), "guest");
+    saved = (await repo.findHousehold(weddingId, household.id))!;
+    expect(saved.people.map((p) => [p.name, p.attending])).toEqual([["Clara", null], ["Max", false]]);
+    expect(saved.message).toBe("Bis bald");
+  });
+
   it("claims daily summaries and retention warnings once", async () => {
     await repo.saveSettings(weddingId, { replyBy: null, eventIds: null, meal: null, notify: "daily", whatsappMessage: null });
     expect(await repo.listWeddingIdsWithDailySummary()).toEqual([weddingId]);

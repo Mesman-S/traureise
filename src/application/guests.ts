@@ -306,14 +306,15 @@ export class SubmitGuestResponse {
     try {
       const to = await adminEmails(this.deps, wedding.id);
       if (to.length === 0) return;
-      const name = (guestId: string) => household.people.find((p) => p.id === guestId)!.name;
+      // Include answers saved by earlier partial submissions, not just this patch.
+      const saved = (await guests.findHousehold(wedding.id, household.id)) ?? household;
       const mail = guestMail.answer({
         websiteTitle: wedding.title,
-        household: household.name,
-        coming: parsed.value.people.filter((p) => p.attending).map((p) => name(p.guestId)),
-        notComing: parsed.value.people.filter((p) => !p.attending).map((p) => name(p.guestId)),
-        message: parsed.value.message,
-        requests: parsed.value.requests,
+        household: saved.name,
+        coming: saved.people.filter((p) => p.attending === true).map((p) => p.name),
+        notComing: saved.people.filter((p) => p.attending === false).map((p) => p.name),
+        message: parsed.value.message ?? saved.message,
+        requests: parsed.value.requests ?? [],
         guestsUrl: guestsUrl(this.deps, wedding.id),
       });
       await mailer.send({ to, ...mail });

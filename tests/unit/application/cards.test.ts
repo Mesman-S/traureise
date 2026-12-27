@@ -539,6 +539,17 @@ describe("reminders", () => {
     expect((await new GetGuestPage(f.deps).execute(anna.id, weddingId)).replyOpen).toBe(false);
   });
 
+  it("keeps partial households eligible until every person has answered", async () => {
+    const weber = await household("Weber", "weber@example.org");
+    const [first, second] = weber.people;
+    await new SubmitGuestResponse(f.deps).execute({ token: token(weber.id), input: { people: { [first!.id]: { attending: false } } }, ip: "10.0.0.4" });
+    expect((await new GetGuestPage(f.deps).execute(anna.id, weddingId)).households[0]).toMatchObject({ status: "partial" });
+    expect((await new SendReminders(f.deps).execute(anna.id, weddingId, "all")).queued).toBe(1);
+
+    await new SubmitGuestResponse(f.deps).execute({ token: token(weber.id), input: { people: { [second!.id]: { attending: false } } }, ip: "10.0.0.4" });
+    await expect(new SendReminders(f.deps).execute(anna.id, weddingId, { householdId: weber.id })).rejects.toMatchObject({ fieldErrors: { _: "answered" } });
+  });
+
   it("keeps the WhatsApp reminder in RSVP and email reminders in Einladungen", async () => {
     await household("Weber", "weber@example.org");
     await household("Roth");
