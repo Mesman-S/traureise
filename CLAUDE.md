@@ -1,6 +1,7 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides shared project guidance to Claude Code and OpenCode. Fork-specific guidance and
+exceptions are in `AGENTS.md`.
 
 Traureise: self-hostable, German-first wedding website builder (Next.js App Router, TypeScript strict,
 PostgreSQL + Drizzle, next-intl, shadcn/ui). AGPL-3.0-or-later. Docs site sources in `docs/` (MkDocs).
@@ -20,9 +21,10 @@ npm run check:names               # reference-name check (see rules)
 
 E2E runs against the built Docker image, so rebuild the stack after app changes.
 
-Release: `git tag -a vX.Y.Z origin/main -m "…" && git push origin vX.Y.Z` publishes `ghcr.io/traureise/traureise:X.Y.Z`
-(`.github/workflows/docker.yml`). traureise.de runs a pinned tag from Traureise/stacks (`traureise/compose.yaml`);
-upgrading it is a commit there. Migrations run when the container starts.
+Upstream release and deployment (original repository only): `git tag -a vX.Y.Z origin/main -m "…" && git push origin vX.Y.Z`
+publishes `ghcr.io/traureise/traureise:X.Y.Z` (`.github/workflows/docker.yml`). traureise.de runs a pinned tag from
+Traureise/stacks (`traureise/compose.yaml`); upgrading it is a commit there. Migrations run when the container starts.
+This fork's provisional release strategy is in `AGENTS.md`.
 
 ## Architecture
 
@@ -49,7 +51,8 @@ from Mailpit (`e2e/helpers/`). Billing E2E uses the Creem stub in `e2e/creem-stu
 
 - Never write the reference app's name or domain anywhere committed or published (`.secrets/reference.env`;
   `npm run check:names`). Never commit `.secrets/` or `docs/superpowers/`.
-- No hardcoded UI strings in `.tsx` (lint rule): copy goes in `messages/de.json`.
+- No hardcoded UI strings in `.tsx` (lint rule): new or changed copy goes in every language catalogue in
+  `messages/` (`de.json` and `en.json` in this fork), not only the default locale's catalogue.
 - No runtime third-party requests (fonts via `@fontsource`, no CDNs, no analytics). Only exception: the couple's
   OpenStreetMap location picker, loaded after consent (ADR 0026).
 - Legal texts are not in the app: it only links `IMPRINT_URL`/`PRIVACY_URL`/`TERMS_URL` (ADR 0027).
@@ -58,5 +61,6 @@ from Mailpit (`e2e/helpers/`). Billing E2E uses the Creem stub in `e2e/creem-stu
   (with a data migration where needed).
 - An env var in `src/composition/config.ts` that an operator must set also goes into `.env.example` here and in
   Traureise/stacks (`traureise/.env.example`).
-- Workflow: one issue per version, branch `traureise-<n>-<topic>`, commits prefixed `TRAUREISE #<n>: `,
-  ADRs in `docs/adr/` (MADR, numbered), PRs left open for the owner to merge.
+- Upstream Traureise workflow (for contributions to the original repository, not this fork's workflow;
+  see `AGENTS.md`): one issue per version, branch `traureise-<n>-<topic>`, commits prefixed
+  `TRAUREISE #<n>: `, ADRs in `docs/adr/` (MADR, numbered), PRs left open for the owner to merge.
