@@ -338,6 +338,29 @@ test("a household is added from the name field, edited and deleted from its menu
   await expect(page.getByTestId("guests-empty")).toBeVisible();
 });
 
+test("a long household form scrolls while its save button stays visible", async ({ page }) => {
+  await login(page, uniqueEmail("langes-formular"), "Mira");
+  const editorUrl = await createWebsite(page, `mira-und-jan-${Date.now()}`);
+  await page.goto(guestsUrl(editorUrl));
+  await page.setViewportSize({ width: 390, height: 640 });
+  await page.getByRole("form", { name: "Gäste hinzufügen" }).getByRole("button", { name: "Weitere Möglichkeiten" }).click();
+  await page.getByRole("menuitem", { name: "Haushalt hinzufügen" }).click();
+  const form = page.getByRole("form", { name: "Neuer Haushalt" });
+  await form.getByLabel("Name des Haushalts").fill("Familie Groß");
+  for (let i = 0; i < 8; i++) {
+    if (i > 0) await form.getByRole("button", { name: "Person hinzufügen" }).click();
+    await form.getByLabel(`Person ${i + 1}`, { exact: true }).fill(`Person ${i + 1}`);
+  }
+
+  await expect(form.getByLabel("Person 8", { exact: true })).toBeInViewport();
+  const save = form.getByRole("button", { name: "Speichern" });
+  await expect(save).toBeInViewport();
+  await expect(page.getByRole("dialog")).toBeInViewport({ ratio: 1 });
+  await save.click();
+  await expect(form).toBeHidden();
+  await expect(household(page, "Familie Groß")).toContainText("Person 8");
+});
+
 test("the couple enters a household's answer for it, and the household sees and can change it", async ({ page, browser, baseURL }) => {
   await login(page, uniqueEmail("omas"), "Rosa");
   const editorUrl = await createWebsite(page, `rosa-und-tim-${Date.now()}`);
