@@ -13,6 +13,20 @@ DATABASE_URL=postgres://traureise:<password>@localhost:5432/traureise SMTP_HOST=
   STORAGE_LOCAL_DIR=./data/uploads npm run dev
 ```
 
+### Dev container with hot reload
+
+If you prefer to run the dev server in Docker (no local Node.js install), use the dev override:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --wait
+```
+
+It replaces the production `app` image with `node:24-bookworm-slim`, bind-mounts the source, installs dependencies
+into a named volume once, runs the migrations and starts `next dev`. Changes to `messages/*.json` or
+`src/i18n/config.ts` show up on a browser refresh without rebuilding the image. The `Dockerfile`, production build
+and all checks stay unchanged; use plain `docker compose up -d --build --wait` when testing the production image
+or running E2E.
+
 ## Scripts
 
 | Script | What it does |
