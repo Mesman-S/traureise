@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/antwort/:path*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
   experimental: {
+    agentUpgrade: "security",
     // One build worker: `next build` then fits in 2 GB of RAM (checked with docker run --memory=2g), which a
     // small VPS or the CI runner has; with a worker per CPU it is killed for lack of memory.
     cpus: 1,
