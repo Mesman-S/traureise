@@ -1,0 +1,23 @@
+# Local development override: hot-reloading Next.js dev server with the source bind-mounted.
+# Run: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --wait
+# Production builds, checks and the Dockerfile are untouched; use plain `docker compose` for those.
+services:
+  app:
+    image: node:24-bookworm-slim
+    build: !reset null
+    working_dir: /app
+    command: sh -c 'if [ ! -d node_modules/next ]; then npm ci --no-audit --no-fund; fi && npm run db:migrate && npm run dev -- --hostname 0.0.0.0'
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    volumes:
+      - .:/app
+      - dev_node_modules:/app/node_modules
+      - dev_next:/app/.next
+      - uploads:/data/uploads
+    healthcheck: !reset null
+
+volumes:
+  dev_node_modules:
+  dev_next:
