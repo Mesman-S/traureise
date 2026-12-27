@@ -103,9 +103,10 @@ describe("events", () => {
 });
 
 describe("householdStatus", () => {
-  it("is open until answered, then answered or declined", () => {
+  it("distinguishes open, partial, answered and declined households", () => {
     expect(householdStatus(household())).toBe("open");
     const at = new Date();
+    expect(householdStatus(household({ respondedAt: at, people: [guest({ attending: true }), guest({ id: "g2", attending: null })] }))).toBe("partial");
     expect(householdStatus(household({ respondedAt: at, people: [guest({ attending: false }), guest({ id: "g2", attending: true })] }))).toBe("answered");
     expect(householdStatus(household({ respondedAt: at, people: [guest({ attending: false })] }))).toBe("declined");
   });
@@ -150,13 +151,22 @@ describe("parseResponse", () => {
     });
   });
 
-  it("requires an answer per person, an event and the meal for the meal's event", () => {
+  it("validates answered people while allowing other people to remain unanswered", () => {
     const parsed = parseResponse({ people: { g1: { attending: true, eventIds: [] }, g2: {} } }, ctx);
-    expect(parsed).toEqual({ ok: false, fieldErrors: { "people.g1.eventIds": "required", "people.g2.attending": "required" } });
+    expect(parsed).toEqual({ ok: false, fieldErrors: { "people.g1.eventIds": "required" } });
+    const partial = parseResponse({ people: { g1: { attending: true, eventIds: ["party"], mealOptionId: "veg" } } }, ctx);
+    expect(partial.ok).toBe(true);
+    expect(partial.ok && partial.value.people).toEqual([
+      { guestId: "g1", attending: true, eventIds: ["party"], mealOptionId: "veg", allergies: "", pollAnswers: {} },
+    ]);
+    const cleared = parseResponse({ people: { g1: { attending: null }, g2: { attending: false } } }, ctx);
+    expect(cleared.ok).toBe(true);
+    expect(cleared.ok && cleared.value.people[0]).toMatchObject({ guestId: "g1", attending: null, eventIds: [] });
     const noMeal = parseResponse({ people: { g1: { attending: true, eventIds: ["party"] }, g2: { attending: false } } }, ctx);
     expect(noMeal).toEqual({ ok: false, fieldErrors: { "people.g1.mealOptionId": "required" } });
     const brunchOnly = parseResponse({ people: { g1: { attending: true, eventIds: ["brunch"] }, g2: { attending: false } } }, ctx);
     expect(brunchOnly.ok).toBe(true);
+    expect(parseResponse({ people: {} }, ctx)).toEqual({ ok: false, fieldErrors: { people: "required" } });
   });
 
   it("rejects people, events, options and polls from elsewhere", () => {
@@ -236,7 +246,7 @@ describe("guestOverview", () => {
 
   it("counts people and households", () => {
     expect(view.people).toEqual({ coming: 1, notComing: 1, open: 2 });
-    expect(view.households).toEqual({ answered: 1, total: 2 });
+    expect(view.households).toEqual({ answered: 1, partial: 0, total: 2 });
   });
 
   it("counts per event, meal and poll option, and lists allergies and requests", () => {

@@ -215,6 +215,25 @@ describe("the guest form", () => {
     });
   });
 
+  it("saves people partially and completes them later without overwriting omitted answers", async () => {
+    const household = await weber();
+    const [clara, max] = household.people;
+    await submit(tokenOf(household.id), {
+      people: { [clara!.id]: { attending: true, eventIds: [party], allergies: "Nüsse" } },
+      message: "Wir freuen uns",
+    });
+    let view = await page();
+    expect(view.households[0]).toMatchObject({ status: "partial", message: "Wir freuen uns" });
+    expect(view.households[0]!.people.map((p) => [p.name, p.attending])).toEqual([["Clara", true], ["Max", null]]);
+    expect(view.overview.households).toEqual({ answered: 0, partial: 1, total: 1 });
+
+    await submit(tokenOf(household.id), { people: { [max!.id]: { attending: false } } });
+    view = await page();
+    expect(view.households[0]).toMatchObject({ status: "answered", message: "Wir freuen uns" });
+    expect(view.households[0]!.people.map((p) => [p.name, p.attending])).toEqual([["Clara", true], ["Max", false]]);
+    expect(view.overview.households).toEqual({ answered: 1, partial: 0, total: 1 });
+  });
+
   it("changes only the household behind the token", async () => {
     const a = await weber();
     const b = await saveHousehold({ name: "Müller", people: [{ name: "Tom" }] });
@@ -281,6 +300,17 @@ describe("answers the couple enters for a household", () => {
     // A later entry by the couple keeps the household's message.
     await answerFor(household.id, { ...input, message: "" });
     expect((await page()).households[0]).toMatchObject({ answeredBy: "couple", message: "Wir freuen uns" });
+  });
+
+  it("also saves partial answers entered by the couple", async () => {
+    const household = await weber();
+    const [clara, max] = household.people;
+    await answerFor(household.id, { people: { [clara!.id]: { attending: true, eventIds: [party] } } });
+    expect((await page()).households[0]).toMatchObject({ status: "partial", answeredBy: "couple" });
+    await answerFor(household.id, { people: { [max!.id]: { attending: false } } });
+    const view = await page();
+    expect(view.households[0]).toMatchObject({ status: "answered", answeredBy: "couple" });
+    expect(view.households[0]!.people.map((p) => p.attending)).toEqual([true, false]);
   });
 
   it("belongs to the wedding's owner and checks the answer like the guests' form", async () => {

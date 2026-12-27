@@ -624,11 +624,11 @@ export class InMemoryGuests implements GuestRepository {
       const { guestId, ...rest } = answer;
       Object.assign(h.people.find((p) => p.id === guestId)!, copy(rest));
     }
-    h.pollAnswers = copy(response.pollAnswers);
-    h.message = response.message;
+    if (response.pollAnswers !== undefined) h.pollAnswers = copy(response.pollAnswers);
+    if (response.message !== undefined) h.message = response.message;
     h.respondedAt = at;
     h.answeredBy = by;
-    for (const name of response.requests) h.requests.push({ id: this.id("request"), name, status: "pending", createdAt: at, decidedAt: null });
+    for (const name of response.requests ?? []) h.requests.push({ id: this.id("request"), name, status: "pending", createdAt: at, decidedAt: null });
   }
   async decideRequest(weddingId: string, requestId: string, status: "added" | "declined", at: Date) {
     const h = this.households.find((x) => x.weddingId === weddingId && x.requests.some((r) => r.id === requestId));

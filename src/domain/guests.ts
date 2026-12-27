@@ -12,7 +12,7 @@ export const POLL_SCOPES = ["person", "household"] as const;
 export type PollScope = (typeof POLL_SCOPES)[number];
 export const REQUEST_STATUSES = ["pending", "added", "declined"] as const;
 export type RequestStatus = (typeof REQUEST_STATUSES)[number];
-export type HouseholdStatus = "open" | "answered" | "declined";
+export type HouseholdStatus = "open" | "partial" | "answered" | "declined";
 
 export type ChoiceOption = { id: string; label: string };
 export type PollAnswer = { optionIds: string[]; other: string | null };
@@ -54,7 +54,7 @@ export type Household = {
   invitedEventIds: string[] | null;
   message: string;
   pollAnswers: PollAnswers;
-  /** When the household last answered; null while open. */
+  /** When the household last saved any answer, including a partial one; null while open. */
   respondedAt: Date | null;
   /** Who entered that answer: the household through its link, or the couple for it (grandparents without a phone). */
   answeredBy: AnswerSource | null;
@@ -103,9 +103,16 @@ export function householdEmails(household: Pick<Household, "people">): string[] 
   return [...new Set(household.people.flatMap((p) => (p.email ? [p.email] : [])))];
 }
 
-export function householdStatus(household: Pick<Household, "respondedAt" | "people">): HouseholdStatus {
-  if (!household.respondedAt) return "open";
+export function householdStatus(household: Pick<Household, "people">): HouseholdStatus {
+  const answered = household.people.filter((p) => p.attending !== null).length;
+  if (answered === 0) return "open";
+  if (answered < household.people.length) return "partial";
   return household.people.some((p) => p.attending) ? "answered" : "declined";
+}
+
+/** Reminders stop only when every person in the household has an attendance answer. */
+export function isHouseholdComplete(household: Pick<Household, "people">): boolean {
+  return household.people.length > 0 && household.people.every((p) => p.attending !== null);
 }
 
 const localHour = (now: Date, timeZone: string) => Number(new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", hourCycle: "h23" }).format(now));
@@ -188,8 +195,9 @@ export function parseHouseholdInput(input: unknown): Parsed<HouseholdInput> {
 
 // ---- the guests' answer ----
 
-export type PersonResponse = Omit<Guest, "id" | "name" | "isChild" | "fromRequest" | "attending" | "email"> & { guestId: string; attending: boolean };
-export type HouseholdResponse = { people: PersonResponse[]; pollAnswers: PollAnswers; message: string; requests: string[] };
+export type PersonResponse = Omit<Guest, "id" | "name" | "isChild" | "fromRequest" | "attending" | "email"> & { guestId: string; attending: boolean | null };
+/** Only supplied people are changed; omitted household fields are left unchanged. */
+export type HouseholdResponse = { people: PersonResponse[]; pollAnswers?: PollAnswers; message?: string; requests?: string[] };
 export type ResponseContext = { household: Household; events: readonly RsvpEvent[]; meal: MealChoice | null; polls: readonly Poll[] };
 
 const rawAnswer = z.object({ optionIds: z.array(z.string()).max(30).default([]), other: optional(z.string().trim()).default(null) });
@@ -202,9 +210,9 @@ const rawPerson = z.object({
 });
 const rawResponse = z.object({
   people: z.record(z.string(), rawPerson).default({}),
-  polls: z.record(z.string(), rawAnswer).default({}),
-  message: z.string().default(""),
-  requests: z.array(z.string()).max(50).default([]),
+  polls: z.record(z.string(), rawAnswer).optional(),
+  message: z.string().optional(),
+  requests: z.array(z.string()).max(50).optional(),
 });
 
 function pollAnswers(raw: Record<string, z.infer<typeof rawAnswer>>, polls: readonly Poll[], key: string, errors: FieldErrors): PollAnswers {
@@ -229,8 +237,8 @@ function pollAnswers(raw: Record<string, z.infer<typeof rawAnswer>>, polls: read
 }
 
 /**
- * Validates a household's answer against that household only: people, events, meal options and polls
- * from anywhere else are rejected. What does not apply (answers of someone who is not coming) is dropped.
+ * Validates supplied answers against that household only. Omitted people keep their existing answer;
+ * an explicit null attendance clears just that person. At least one person must remain answered.
  */
 export function parseResponse(input: unknown, ctx: ResponseContext): Parsed<HouseholdResponse> {
   const raw = rawResponse.safeParse(input);
@@ -243,12 +251,21 @@ export function parseResponse(input: unknown, ctx: ResponseContext): Parsed<Hous
 
   if (Object.keys(raw.data.people).some((id) => !household.people.some((p) => p.id === id))) errors.people = "invalid_person";
 
+  // A patch may answer only some people. Do not require missing people, but do not allow a patch to
+  // clear the last answered person either: an empty household response is not a useful RSVP.
+  const hasAnswer = household.people.some((person) => {
+    const answer = raw.data.people[person.id];
+    return answer ? answer.attending !== null : person.attending !== null;
+  });
+  if (!hasAnswer) errors.people ??= "required";
+
   const people: PersonResponse[] = [];
   for (const person of household.people) {
     const key = `people.${person.id}`;
     const answer = raw.data.people[person.id];
-    if (!answer || answer.attending === null) {
-      errors[`${key}.attending`] = "required";
+    if (!answer) continue;
+    if (answer.attending === null) {
+      people.push({ guestId: person.id, attending: null, eventIds: [], mealOptionId: null, allergies: "", pollAnswers: {} });
       continue;
     }
     if (!answer.attending) {
@@ -271,22 +288,30 @@ export function parseResponse(input: unknown, ctx: ResponseContext): Parsed<Hous
     people.push({ guestId: person.id, attending: true, eventIds, mealOptionId, allergies, pollAnswers: pollAnswers(answer.polls, personPolls, `${key}.polls`, errors) });
   }
 
-  const householdAnswers = pollAnswers(raw.data.polls, householdPolls, "polls", errors);
-  const message = raw.data.message.trim();
-  if (message.length > MESSAGE_MAX) errors.message = "too_long";
-  const requests = raw.data.requests.map((r) => r.trim()).filter(Boolean);
-  if (requests.length > MAX_REQUESTS) errors.requests = "too_many";
-  if (requests.some((r) => r.length > NAME_MAX)) errors.requests = "too_long";
+  const householdAnswers = raw.data.polls === undefined ? undefined : pollAnswers(raw.data.polls, householdPolls, "polls", errors);
+  const message = raw.data.message?.trim();
+  if (message !== undefined && message.length > MESSAGE_MAX) errors.message = "too_long";
+  const requests = raw.data.requests?.map((r) => r.trim()).filter(Boolean);
+  if (requests && requests.length > MAX_REQUESTS) errors.requests = "too_many";
+  if (requests?.some((r) => r.length > NAME_MAX)) errors.requests = "too_long";
 
   if (Object.keys(errors).length > 0) return { ok: false, fieldErrors: errors };
-  return { ok: true, value: { people, pollAnswers: householdAnswers, message, requests } };
+  return {
+    ok: true,
+    value: {
+      people,
+      ...(householdAnswers === undefined ? {} : { pollAnswers: householdAnswers }),
+      ...(message === undefined ? {} : { message }),
+      ...(requests === undefined ? {} : { requests }),
+    },
+  };
 }
 
 // ---- the couple's overview ----
 
 export type GuestOverview = {
   people: { coming: number; notComing: number; open: number };
-  households: { answered: number; total: number };
+  households: { answered: number; partial: number; total: number };
   events: { id: string; name: string; count: number }[];
   meals: (ChoiceOption & { count: number })[];
   polls: { id: string; question: string; options: (ChoiceOption & { count: number })[]; other: string[] }[];
@@ -310,7 +335,11 @@ export function guestOverview(input: { households: readonly Household[]; events:
       notComing: people.filter((p) => p.attending === false).length,
       open: people.filter((p) => p.attending === null).length,
     },
-    households: { answered: households.filter((h) => h.respondedAt).length, total: households.length },
+    households: {
+      answered: households.filter((h) => householdStatus(h) === "answered" || householdStatus(h) === "declined").length,
+      partial: households.filter((h) => householdStatus(h) === "partial").length,
+      total: households.length,
+    },
     events: rsvpEvents({ eventIds: null }, events).map((e) => ({ id: e.id, name: e.name, count: coming.filter((p) => p.eventIds.includes(e.id)).length })),
     meals: (meal?.options ?? []).map((o) => ({ ...o, count: coming.filter((p) => p.mealOptionId === o.id).length })),
     polls: polls.map((poll) =>

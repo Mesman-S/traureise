@@ -235,7 +235,7 @@ test("a couple invites households, guests answer through their links, and the co
   });
 
   await test.step("the CSV export has every person with their answers", async () => {
-    const res = await page.request.get(`${guestsUrl(editorUrl)}/export`);
+    const res = await page.request.get(`${guestsUrl(editorUrl)}/export`, { headers: { "accept-language": "de-DE" } });
     expect(res.headers()["content-type"]).toContain("text/csv");
     const lines = (await res.text()).replace(/^﻿/, "").trimEnd().split("\r\n");
     expect(lines[0]).toBe(`"Haushalt";"Name";"Kind";"Status";"Feier";"Brunch";"Essen";"Allergien";"Musikwunsch?";"Braucht ihr den Shuttle?";"Nachricht"`);
@@ -359,6 +359,32 @@ test("a long household form scrolls while its save button stays visible", async 
   await save.click();
   await expect(form).toBeHidden();
   await expect(household(page, "Familie Groß")).toContainText("Person 8");
+});
+
+test("a household can save a partial answer and finish it later", async ({ page, browser, baseURL }) => {
+  await login(page, uniqueEmail("teilantwort"), "Mira");
+  const editorUrl = await createWebsite(page, `mira-und-jan-${Date.now()}`);
+  await page.goto(guestsUrl(editorUrl));
+  await addHousehold(page, "Familie Partial", [{ name: "Anna" }, { name: "Ben" }]);
+  const link = await guestLink(page, "Familie Partial");
+
+  await asGuest(browser, baseURL!, link, async (guest) => {
+    await person(guest, "Anna").getByLabel("Ich komme").check();
+    await guest.getByRole("button", { name: "Antwort senden" }).click();
+    await expect(guest.getByTestId("guest-form-saved")).toContainText("Teilantwort gespeichert");
+
+    await guest.reload();
+    await expect(guest.getByTestId("answered-note")).toContainText("Einige Personen sind noch nicht beantwortet");
+    await page.goto(guestsUrl(editorUrl));
+    await expect(household(page, "Familie Partial").getByTestId("household-status")).toHaveText("Teilweise");
+    await expect(page.getByTestId("overview-households")).toContainText("1 davon teilweise beantwortet");
+    await person(guest, "Ben").getByLabel("Ich kann leider nicht").check();
+    await guest.getByRole("button", { name: "Antwort ändern" }).click();
+    await expect(guest.getByTestId("guest-form-saved")).toContainText("Danke!");
+  });
+
+  await page.goto(guestsUrl(editorUrl));
+  await expect(household(page, "Familie Partial").getByTestId("household-status")).toHaveText("Geantwortet");
 });
 
 test("the couple enters a household's answer for it, and the household sees and can change it", async ({ page, browser, baseURL }) => {
